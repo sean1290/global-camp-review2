@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+<title>Unit Review · Global Camp Speaking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0F0A1F; --bg-2:#1A1232; --bg-card:#221842;
+  --gold:#FFD93D; --gold-d:#E8B91A;
+  --pink:#FF5C8A; --cyan:#4ECDC4; --purple:#B084EE;
+  --orange:#FF8C42; --green:#6BCB77; --red:#FF4757;
+  --cream:#FFF8E7; --ink:#0F0A1F; --mist:#9B8FB8; --white:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--cream);
+  font-family:'Outfit',sans-serif;font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:
+    radial-gradient(circle at 15% 20%,rgba(176,132,238,.12) 0%,transparent 50%),
+    radial-gradient(circle at 85% 70%,rgba(255,92,138,.1) 0%,transparent 50%);
+  background-attachment:fixed;
+}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:100vh}
+.screen.active{display:block}
+
+/* ── NAME SELECT SCREEN ── */
+#screen-name{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:100vh;padding:40px 24px;text-align:center;
+}
+.ns-medal{font-size:80px;animation:medalSpin 4s ease-in-out infinite;display:block;margin-bottom:24px;filter:drop-shadow(0 0 25px rgba(255,217,61,.5))}
+@keyframes medalSpin{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.ns-title{font-family:'Anton',sans-serif;font-size:clamp(40px,8vw,72px);letter-spacing:.02em;background:linear-gradient(135deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.ns-sub{font-family:'Caveat',cursive;font-size:24px;color:var(--purple);margin-bottom:36px}
+.ns-prompt{font-size:18px;font-weight:600;color:var(--cream);margin-bottom:20px;letter-spacing:.04em;text-transform:uppercase;font-family:'Anton',sans-serif}
+.ns-btns{display:flex;flex-direction:column;gap:14px;width:100%;max-width:320px}
+.ns-btn{
+  padding:20px;border-radius:12px;border:none;cursor:pointer;
+  font-family:'Anton',sans-serif;font-size:26px;letter-spacing:.06em;
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;
+  box-shadow:0 6px 20px rgba(0,0,0,.4);
+}
+.ns-btn:hover,.ns-btn:active{transform:scale(1.06)}
+.ns-btn:nth-child(1){background:linear-gradient(135deg,var(--pink),#E84393);color:var(--white)}
+.ns-btn:nth-child(2){background:linear-gradient(135deg,var(--cyan),#2CB5AD);color:var(--ink)}
+.ns-btn:nth-child(3){background:linear-gradient(135deg,var(--green),#4AAB56);color:var(--ink)}
+
+/* ── QUIZ SCREEN ── */
+#screen-quiz{padding-bottom:100px}
+
+/* STICKY HEADER */
+.quiz-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(15,10,31,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,217,61,.2);
+  padding:12px 20px;
+  display:flex;align-items:center;gap:14px;
+}
+.qh-name{
+  font-family:'Anton',sans-serif;font-size:18px;letter-spacing:.06em;
+  color:var(--gold);
+}
+.qh-progress{flex:1;height:8px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden}
+.qh-progress-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--gold),var(--cyan));border-radius:4px;transition:width .5s ease;width:0%}
+.qh-score{
+  font-family:'Anton',sans-serif;font-size:18px;letter-spacing:.06em;
+  color:var(--gold);background:rgba(255,217,61,.12);
+  padding:6px 14px;border-radius:6px;border:1px solid rgba(255,217,61,.3);
+  min-width:80px;text-align:center;
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1);
+}
+.qh-score.bump{animation:scoreBump .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes scoreBump{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+
+/* WRAP */
+.quiz-wrap{max-width:720px;margin:0 auto;padding:28px 20px}
+
+/* SECTION HEADERS */
+.sec-banner{
+  margin:40px 0 24px;padding:18px 20px;
+  border-radius:12px;display:flex;align-items:center;gap:16px;
+  border:1px solid rgba(255,255,255,.08);
+}
+.sec-banner.s1{background:linear-gradient(135deg,rgba(255,92,138,.18),rgba(255,92,138,.05))}
+.sec-banner.s2{background:linear-gradient(135deg,rgba(78,205,196,.18),rgba(78,205,196,.05))}
+.sec-banner.s3{background:linear-gradient(135deg,rgba(255,140,66,.18),rgba(255,140,66,.05))}
+.sec-banner.s4{background:linear-gradient(135deg,rgba(107,203,119,.18),rgba(107,203,119,.05))}
+.sec-emo{font-size:40px}
+.sec-num{font-family:'Anton',sans-serif;font-size:46px;letter-spacing:.04em;line-height:1}
+.sec-banner.s1 .sec-num{color:var(--pink)}
+.sec-banner.s2 .sec-num{color:var(--cyan)}
+.sec-banner.s3 .sec-num{color:var(--orange)}
+.sec-banner.s4 .sec-num{color:var(--green)}
+.sec-info{}
+.sec-label{font-family:'Anton',sans-serif;font-size:22px;letter-spacing:.05em;color:var(--cream)}
+.sec-desc{font-family:'Caveat',cursive;font-size:18px;color:var(--mist)}
+
+/* QUESTION CARD */
+.q-card{
+  background:linear-gradient(135deg,rgba(34,24,66,.97),rgba(26,18,50,.97));
+  border:1.5px solid rgba(255,255,255,.07);
+  border-radius:14px;padding:22px;margin-bottom:16px;
+  position:relative;overflow:hidden;
+}
+.q-card::before{content:"";position:absolute;top:0;left:0;width:4px;height:100%}
+.q-card.s1::before{background:var(--pink)}
+.q-card.s2::before{background:var(--cyan)}
+.q-card.s3::before{background:var(--orange)}
+.q-card.s4::before{background:var(--green)}
+
+.q-meta{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.q-num{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:var(--ink);font-family:'Anton',sans-serif;font-size:13px;width:28px;height:28px;border-radius:50%;flex-shrink:0}
+.q-type{color:var(--purple);background:rgba(176,132,238,.12);padding:3px 9px;border-radius:4px}
+.q-pts{color:var(--gold);background:rgba(255,217,61,.1);padding:3px 9px;border-radius:4px;border:1px solid rgba(255,217,61,.2);margin-left:auto}
+
+.q-text{font-size:16px;color:var(--cream);font-weight:500;margin-bottom:16px;line-height:1.55}
+.q-text em{color:var(--cyan);font-style:normal;font-weight:600}
+.q-text strong{color:var(--gold)}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--gold);padding:0 5px;font-weight:700;color:var(--gold);transition:color .3s,border-color .3s}
+.blank.filled{color:var(--green);border-color:var(--green)}
+.blank.filled-wrong{color:var(--red);border-color:var(--red)}
+
+/* CHOICES */
+.choices{display:flex;flex-direction:column;gap:9px}
+.choice{
+  background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);
+  padding:13px 16px;border-radius:9px;cursor:pointer;
+  font-size:15px;font-weight:500;color:var(--cream);
+  transition:transform .15s cubic-bezier(.34,1.56,.64,1),background .15s,border-color .15s;
+  text-align:left;width:100%;
+}
+.choice:not(.locked):hover{background:rgba(255,217,61,.1);border-color:rgba(255,217,61,.4);transform:translateX(4px)}
+.choice.correct{background:rgba(107,203,119,.2);border-color:var(--green);color:var(--green);font-weight:700;cursor:default}
+.choice.wrong{background:rgba(255,71,87,.18);border-color:var(--red);color:var(--red);font-weight:700;cursor:default}
+.choice.locked{cursor:default;opacity:.5}
+.choice.locked:hover{transform:none}
+
+/* MATCHING */
+.match-wrapper{position:relative}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.match-col h4{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;text-align:center}
+.match-item{
+  background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.1);
+  padding:11px 10px;margin-bottom:8px;border-radius:8px;cursor:pointer;
+  font-weight:600;font-size:14px;color:var(--cream);
+  transition:transform .15s cubic-bezier(.34,1.56,.64,1),background .15s,border-color .15s;
+  text-align:center;user-select:none;line-height:1.35;
+}
+.match-item:not(.matched):not(.locked-match):hover{background:rgba(255,217,61,.12);border-color:var(--gold);transform:scale(1.03)}
+.match-item.selected{background:rgba(78,205,196,.2);border-color:var(--cyan)}
+.match-item.matched{background:rgba(107,203,119,.2);color:var(--green);border-color:var(--green);cursor:default}
+.match-item.wrong-flash{background:rgba(255,71,87,.25);color:var(--red);border-color:var(--red)}
+.match-item.locked-match{cursor:default;opacity:.45}
+.match-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.match-line{fill:none;stroke-width:2.5;stroke-linecap:round}
+.match-fb{margin-top:10px;font-family:'Caveat',cursive;font-size:20px;min-height:26px;text-align:center}
+.match-fb.good{color:var(--green)}
+.match-fb.bad{color:var(--red)}
+
+/* OPEN ENDED */
+.open-card{border-color:rgba(255,217,61,.25);background:linear-gradient(135deg,rgba(255,217,61,.04),rgba(176,132,238,.04))}
+.open-prompt{font-family:'Caveat',cursive;font-size:22px;color:var(--cyan);margin-bottom:12px}
+.open-context{font-size:14px;color:var(--mist);margin-bottom:14px;padding:10px 14px;background:rgba(255,255,255,.04);border-radius:6px;border-left:3px solid var(--purple)}
+.open-textarea{
+  width:100%;min-height:100px;padding:14px;
+  background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);
+  border-radius:9px;color:var(--cream);font-family:'Outfit',sans-serif;font-size:15px;
+  resize:vertical;outline:none;line-height:1.55;
+  transition:border-color .2s;
+}
+.open-textarea:focus{border-color:var(--gold)}
+.open-textarea:disabled{opacity:.6;cursor:default;resize:none}
+.open-hint{font-size:12px;color:var(--mist);margin-top:6px;letter-spacing:.03em}
+.submit-btn{
+  margin-top:12px;padding:12px 24px;
+  background:var(--gold);color:var(--ink);
+  font-family:'Anton',sans-serif;font-size:16px;letter-spacing:.08em;
+  border:none;border-radius:8px;cursor:pointer;
+  transition:transform .15s cubic-bezier(.34,1.56,.64,1),box-shadow .15s,opacity .2s;
+  box-shadow:0 4px 14px rgba(255,217,61,.4);
+}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(255,217,61,.6)}
+.submit-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.open-result{
+  margin-top:12px;padding:12px 14px;
+  border-radius:8px;font-size:14px;font-weight:600;
+  display:none;
+}
+.open-result.shown{display:block}
+.open-result.full{background:rgba(107,203,119,.15);border:1px solid rgba(107,203,119,.4);color:var(--green)}
+.open-result.partial{background:rgba(255,217,61,.1);border:1px solid rgba(255,217,61,.4);color:var(--gold)}
+.open-result.miss{background:rgba(255,71,87,.12);border:1px solid rgba(255,71,87,.35);color:var(--red)}
+.open-result .or-pts{font-family:'Anton',sans-serif;font-size:18px;letter-spacing:.05em;display:block;margin-bottom:4px}
+.open-result .or-msg{font-family:'Caveat',cursive;font-size:18px}
+
+/* ANSWER LOCKED BADGE */
+.locked-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  margin-top:10px;padding:5px 12px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  border-radius:999px;font-size:12px;font-weight:600;color:var(--mist);letter-spacing:.05em;
+}
+
+/* ── RESULTS SCREEN ── */
+#screen-results{padding:40px 20px 80px;text-align:center}
+.res-wrap{max-width:680px;margin:0 auto}
+.res-trophy{font-size:90px;display:block;margin-bottom:20px;animation:trophyPulse 2s ease-in-out infinite}
+@keyframes trophyPulse{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.1) rotate(4deg)}}
+.res-congrats{font-family:'Anton',sans-serif;font-size:clamp(36px,7vw,72px);letter-spacing:.02em;background:linear-gradient(135deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+.res-name{font-family:'Caveat',cursive;font-size:30px;color:var(--purple);margin-bottom:28px}
+.res-score-big{
+  font-family:'Anton',sans-serif;font-size:clamp(64px,14vw,120px);
+  letter-spacing:.02em;
+  background:linear-gradient(135deg,var(--gold),var(--orange));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 20px rgba(255,217,61,.4));
+  line-height:1;margin-bottom:6px;
+}
+.res-score-label{font-family:'Caveat',cursive;font-size:22px;color:var(--mist);margin-bottom:32px}
+
+.res-breakdown{
+  background:rgba(34,24,66,.8);border:1.5px solid rgba(255,255,255,.08);
+  border-radius:14px;padding:24px;margin-bottom:28px;text-align:left;
+}
+.res-breakdown h3{font-family:'Anton',sans-serif;font-size:20px;letter-spacing:.06em;color:var(--gold);margin-bottom:16px;text-align:center}
+.res-section{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.res-section:last-child{border-bottom:none}
+.res-sec-emo{font-size:26px}
+.res-sec-name{font-weight:600;font-size:15px;flex:1}
+.res-sec-score{font-family:'Anton',sans-serif;font-size:22px;letter-spacing:.05em}
+.res-sec-score.perfect{color:var(--green)}
+.res-sec-score.good{color:var(--gold)}
+.res-sec-score.ok{color:var(--orange)}
+.res-sec-score.low{color:var(--red)}
+
+.res-open-answers{
+  background:rgba(34,24,66,.8);border:1.5px solid rgba(255,255,255,.08);
+  border-radius:14px;padding:24px;margin-bottom:28px;text-align:left;
+}
+.res-open-answers h3{font-family:'Anton',sans-serif;font-size:20px;letter-spacing:.06em;color:var(--purple);margin-bottom:16px;text-align:center}
+.res-open-item{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.res-open-item:last-child{border-bottom:none}
+.res-open-q{font-size:13px;color:var(--mist);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.res-open-a{font-size:15px;color:var(--cream);background:rgba(255,255,255,.05);padding:10px 12px;border-radius:6px;border-left:3px solid var(--purple)}
+.res-open-score{font-family:'Anton',sans-serif;font-size:14px;margin-top:6px;letter-spacing:.04em}
+.res-open-score.pts-full{color:var(--green)}
+.res-open-score.pts-partial{color:var(--gold)}
+.res-open-score.pts-miss{color:var(--red)}
+
+.res-message{font-family:'Caveat',cursive;font-size:26px;color:var(--cream);margin-bottom:28px;padding:18px;background:rgba(255,217,61,.07);border-radius:10px;border:1px dashed rgba(255,217,61,.3)}
+
+.btn-celebrate{background:var(--gold);color:var(--ink);font-family:'Anton',sans-serif;font-size:18px;letter-spacing:.08em;padding:16px 36px;border-radius:10px;border:none;cursor:pointer;box-shadow:0 6px 24px rgba(255,217,61,.5);transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
+.btn-celebrate:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 10px 32px rgba(255,217,61,.7)}
+
+/* CONFETTI */
+#confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:9999}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+
+<!-- ══════════ NAME SELECT ══════════ -->
+<div id="screen-name" class="screen active">
+  <span class="ns-medal">🏅</span>
+  <div class="ns-title">UNIT REVIEW</div>
+  <div class="ns-sub">Global Camp Speaking</div>
+  <div class="ns-prompt">Who are you?</div>
+  <div class="ns-btns">
+    <button class="ns-btn" data-name="Yunho">YUNHO</button>
+    <button class="ns-btn" data-name="Jiho">JIHO</button>
+    <button class="ns-btn" data-name="Seoho">SEOHO</button>
+  </div>
+</div>
+
+<!-- ══════════ QUIZ ══════════ -->
+<div id="screen-quiz" class="screen">
+  <div class="quiz-header">
+    <div class="qh-name" id="qh-name">—</div>
+    <div class="qh-progress"><div class="qh-progress-fill" id="qh-fill"></div></div>
+    <div class="qh-score">⭐ <span id="qh-score">0</span> pts</div>
+  </div>
+
+  <div class="quiz-wrap">
+
+    <!-- ── SECTION 1: SHOPPING ── -->
+    <div class="sec-banner s1">
+      <div class="sec-num">01</div>
+      <div class="sec-emo">🛍</div>
+      <div class="sec-info">
+        <div class="sec-label">SHOPPING</div>
+        <div class="sec-desc">Units 1 recap</div>
+      </div>
+    </div>
+
+    <!-- Q1 Matching — unified 10-pair block -->
+    <div class="q-card s1">
+      <div class="q-meta"><span class="q-num">1</span><span class="q-type">MATCHING — ALL TOPICS</span><span class="q-pts">30 PTS</span></div>
+      <div class="q-text">Match each word or phrase to its correct meaning. Words come from all 4 units!</div>
+      <div class="match-wrapper" data-mid="m1" data-section="1" data-pts="30"
+        data-pairs='[{"k":"Fitting room","v":"Where you try on clothes"},{"k":"Off the beaten track","v":"Away from tourist crowds"},{"k":"Banchan","v":"Korean shared side dishes"},{"k":"Tryouts","v":"A test to join a sports team"},{"k":"Receipt","v":"Paper proof of purchase"},{"k":"Steeped in history","v":"Full of historical culture"},{"k":"Simmer","v":"Cook slowly on low heat"},{"k":"Personal best","v":"Your fastest or best record"},{"k":"Go Dutch","v":"Each person pays for their own meal"},{"k":"Make up","v":"Become friends again after a fight"}]'>
+        <svg class="match-svg" aria-hidden="true"></svg>
+        <div class="match-grid">
+          <div class="match-col"><h4>Word / Phrase</h4><div class="ml"></div></div>
+          <div class="match-col"><h4>Meaning</h4><div class="mr"></div></div>
+        </div>
+      </div>
+      <div class="match-fb"></div>
+    </div>
+
+    <!-- Q2 MCQ -->
+    <div class="q-card s1" data-section="1">
+      <div class="q-meta"><span class="q-num">2</span><span class="q-type">MULTIPLE CHOICE</span><span class="q-pts">10 PTS</span></div>
+      <div class="q-text">A customer says <em>"It fits well!"</em> What do they mean?</div>
+      <div class="choices" data-pts="10">
+        <button class="choice">The shirt is too expensive.</button>
+        <button class="choice" data-correct="true">The size is just right.</button>
+        <button class="choice">They want to return it.</button>
+        <button class="choice">The store is closing soon.</button>
+      </div>
+    </div>
+
+    <!-- Q3 Fill blank -->
+    <div class="q-card s1" data-section="1">
+      <div class="q-meta"><span class="q-num">3</span><span class="q-type">FILL IN THE BLANK</span><span class="q-pts">10 PTS</span></div>
+      <div class="q-text">"This is too big. Do you have it in a smaller <span class="blank" data-key="b1"></span>?"</div>
+      <div class="choices" data-blank="b1" data-pts="10">
+        <button class="choice">receipt</button>
+        <button class="choice" data-correct="true">size</button>
+        <button class="choice">change</button>
+        <button class="choice">cash</button>
+      </div>
+    </div>
+
+    <!-- Q4 MCQ -->
+    <div class="q-card s1" data-section="1">
+      <div class="q-meta"><span class="q-num">4</span><span class="q-type">MULTIPLE CHOICE</span><span class="q-pts">10 PTS</span></div>
+      <div class="q-text">Staff says: <em>"Can I help you?"</em> — What is the BEST response from a customer?</div>
+      <div class="choices" data-pts="10">
+        <button class="choice">Cash or card?</button>
+        <button class="choice">Here's your receipt.</button>
+        <button class="choice" data-correct="true">Yes, do you have this in medium?</button>
+        <button class="choice">The fitting room is over there.</button>
+      </div>
+    </div>
+
+    <!-- Q5 Fill blank -->
+    <div class="q-card s1" data-section="1">
+      <div class="q-meta"><span class="q-num">5</span><span class="q-type">FILL IN THE BLANK</span><span class="q-pts">10 PTS</span></div>
+      <div class="q-text">"$80 is a bit pricey. Do you have something <span class="blank" data-key="b2"></span>?"</div>
+      <div class="choices" data-blank="b2" data-pts="10">
+        <button class="choice">bigger</button>
+        <button class="choice">spicier</button>
+        <button class="choice" data-correct="true">cheaper</button>
+        <button class="choice">faster</button>
+      </div>
+    </div>
+
+    <!-- Q6 Open ended -->
+    <div class="q-card s1 open-card" data-section="1">
+      <div class="q-meta"><span class="q-num">6</span><span class="q-type">SPEAKING / WRITING</span><span class="q-pts">20 PTS</span></div>
+      <div class="open-prompt">How would you respond?</div>
+      <div class="q-text">You try on a jacket. It is too big. <strong>What do you say to the staff?</strong></div>
+      <div class="open-context">💡 Use words like: <em>try on, size, too big, another, fitting room</em></div>
+      <textarea class="open-textarea" placeholder="Write your answer here... (at least 2 sentences)" rows="4"></textarea>
+      <div class="open-hint">Keywords to use: try on · size · too big · another · fitting room</div>
+      <button class="submit-btn">SUBMIT ANSWER</button>
+      <div class="open-result">
+        <span class="or-pts"></span>
+        <span class="or-msg"></span>
+      </div>
+    </div>
+    <!-- Keywords for Q6 -->
+    <script>document.currentScript.previousElementSibling.previousElementSibling.dataset.keywords="try on,size,too big,another,fitting room,medium,small,large,exchange";</script>
+
+    <!-- ── SECTION 2: TRAVELING ── -->
+    <div class="sec-banner s2">
+      <div class="sec-num">02</div>
+      <div class="sec-emo">✈</div>
+      <div class="sec-info">
+        <div class="sec-label">TRAVELING</div>
+        <div class="sec-desc">Unit 2 recap</div>
+      </div>
+    </div>
+
+
+
+    <!-- Q8 MCQ -->
+    <div class="q-card s2" data-section="2">
+      <div class="q-meta"><span class="q-num">7</span><span class="q-type">MULTIPLE CHOICE</span><span class="q-pts">10 PTS</span></div>
+      <div class="q-text">What does <em>"soak up the atmosphere"</em> mean?</div>
+      <div class="choices" data-pts="10">
+        <button class="choice">Go on a guided tour.</button>
+        <button class="choice">Book a hotel room.</button>
+        <button class="choice" data-correct="true">Enjoy and observe what is happening around you.</button>
+        <button class="choice">Take a long-haul flight.</button>
+      </div>
+    </div>
+
+    <!-- Q9 Fill blank -->
+    <div class="q-card s2" data-section="2">
+      <div class="q-meta"><span class="q-num">8</span><span class="q-type">FILL IN THE BLANK</span><span class="q-pts">10 PTS</span></div>
+      <div class="q-text">"I'm exhausted from work. I need a break — I just want to <span class="blank" data-key="b3"></span> somewhere quiet."</div>
+      <div class="choices" data-blank="b3" data-pts="10">
+        <button class="choice">soak up the atmosphere</button>
+        <button class="choice" data-correct="true">get away from it all</button>
+        <button class="choice">go on a guided tour</button>
+        <button class="choice">make a reservation</button>
+      </div>
+    </div>
+
+    <!-- Q10 MCQ -->
+    <div class="q-card s2" data-section="2">
+      <div class="q-meta"><span class="q-num">9</span><span class="q-type">MULTIPLE CHOICE</span><span class="q-pts">10 PTS</span></div>
+      <div class="q-text">Which sentence uses a travel expression <strong>correctly</strong>?</div>
+      <div class="choices" data-pts="10">
+        <button class="choice">"I like to travel in the beaten track."</button>
+        <button class="choice">"Rome is soaked in the beaten track."</button>
+        <button class="choice" data-correct="true">"I prefer off the beaten track destinations — away from tourist crowds."</button>
+        <button class="choice">"We were beating the track through the airport."</button>
+      </div>
+    </div>
+
+    <!-- Q11 Fill blank -->
+    <div class="q-card s2" data-section="2">
+      <div class="q-meta"><span class="q-num">10</span><span class="q-type">FILL IN THE BLANK</span><span class="q-pts">10 PTS</span></div>
+      <div class="q-text">"I know London like the back of my <span class="blank" data-key="b4"></span>."</div>
+      <div class="choices" data-blank="b4" data-pts="10">
+        <button class="choice">eye</button>
+        <button class="choice">head</button>
+        <button class="choice" data-correct="true">hand</button>
+        <button class="choice">foot</button>
+      </div>
+    </div>
+
+    <!-- Q12 Open ended -->
+    <div class="q-card s2 open-card" data-section="2">
+      <div class="q-meta"><span class="q-num">11</span><span class="q-type">SPEAKING / WRITING</span><span class="q-pts">20 PTS</span></div>
+      <div class="open-prompt">Describe it!</div>
+      <div class="q-text">Describe your <strong>favourite city or place in Korea</strong>. Use at least 2 travel expressions.</div>
+      <div class="open-context">💡 Use words like: <em>steeped in history, scenic views, off the beaten track, fascinating, atmosphere</em></div>
+      <textarea class="open-textarea" placeholder="Write at least 2 sentences..." rows="4"></textarea>
+      <div class="open-hint">Keywords: steeped in history · scenic views · off the beaten track · fascinating · atmosphere · beautiful</div>
+      <button class="submit-btn">SUBMIT ANSWER</button>
+      <div class="open-result">
+        <span class="or-pts"></span>
+        <span class="or-msg"></span>
+      </div>
+    </div>
+    <script>document.currentScript.previousElementSibling.previousElementSibling.dataset.keywords="steeped in history,scenic,off the beaten track,atmosphere,fascinating,beautiful,historic,nature,mountain,sea,ocean,temple,palace,traditional,modern";</script>
+
+    <!-- ── SECTION 3: FOOD ── -->
+    <div class="sec-banner s3">
+      <div class="sec-num">03</div>
+      <div class="sec-emo">🍜</div>
+      <div class="sec-info">
+        <div class="sec-label">FOOD</div>
+        <div class="sec-desc">Unit 3 recap</div>
+      </div>
+    </div>
+
+
+
+    <!-- Q14 MCQ -->
+    <div class="q-card s3" data-section="3">
+      <div class="q-meta"><span class="q-num">12</span><span class="q-type">MULTIPLE CHOICE</span><span class="q-pts">10 PTS</span></div>
+      <div class="q-text">Which is <strong>rude</strong> in Korean dining culture?</div>
+      <div class="choices" data-pts="10">
+        <button class="choice">Pouring drinks for others.</button>
+        <button class="choice">Saying jal meokkessumnida before eating.</button>
+        <button class="choice" data-correct="true">Sticking chopsticks upright in a bowl of rice.</button>
+        <button class="choice">Waiting for the eldest to eat first.</button>
+      </div>
+    </div>
+
+    <!-- Q15 Fill blank -->
+    <div class="q-card s3" data-section="3">
+      <div class="q-meta"><span class="q-num">13</span><span class="q-type">FILL IN THE BLANK</span><span class="q-pts">10 PTS</span></div>
+      <div class="q-text">"Don't worry about the bill — dinner is <span class="blank" data-key="b5"></span>!"</div>
+      <div class="choices" data-blank="b5" data-pts="10">
+        <button class="choice">over there</button>
+        <button class="choice">in stock</button>
+        <button class="choice" data-correct="true">on me</button>
+        <button class="choice">a bit pricey</button>
+      </div>
+    </div>
+
+    <!-- Q16 MCQ -->
+    <div class="q-card s3" data-section="3">
+      <div class="q-meta"><span class="q-num">14</span><span class="q-type">MULTIPLE CHOICE</span><span class="q-pts">10 PTS</span></div>
+      <div class="q-text">What does <em>"Let's go Dutch"</em> mean?</div>
+      <div class="choices" data-pts="10">
+        <button class="choice">Let's order Dutch food.</button>
+        <button class="choice">Let's share all the dishes.</button>
+        <button class="choice" data-correct="true">Let's each pay for our own meal.</button>
+        <button class="choice">Let's leave the restaurant.</button>
+      </div>
+    </div>
+
+    <!-- Q17 Fill blank -->
+    <div class="q-card s3" data-section="3">
+      <div class="q-meta"><span class="q-num">15</span><span class="q-type">FILL IN THE BLANK</span><span class="q-pts">10 PTS</span></div>
+      <div class="q-text">"This steak has a deep, rich flavor — it's really <span class="blank" data-key="b6"></span>."</div>
+      <div class="choices" data-blank="b6" data-pts="10">
+        <button class="choice">bland</button>
+        <button class="choice">sour</button>
+        <button class="choice" data-correct="true">savory</button>
+        <button class="choice">greasy</button>
+      </div>
+    </div>
+
+    <!-- Q18 Open ended -->
+    <div class="q-card s3 open-card" data-section="3">
+      <div class="q-meta"><span class="q-num">16</span><span class="q-type">SPEAKING / WRITING</span><span class="q-pts">20 PTS</span></div>
+      <div class="open-prompt">Recommend it!</div>
+      <div class="q-text"><strong>Recommend one Korean dish</strong> to a foreign friend and describe how it tastes. Use at least 2 food adjectives.</div>
+      <div class="open-context">💡 Use words like: <em>spicy, savory, sweet, hearty, rich, bland, recommend, delicious, flavor</em></div>
+      <textarea class="open-textarea" placeholder="Write at least 2 sentences..." rows="4"></textarea>
+      <div class="open-hint">Keywords: recommend · spicy · savory · sweet · hearty · rich · delicious · flavor · taste</div>
+      <button class="submit-btn">SUBMIT ANSWER</button>
+      <div class="open-result">
+        <span class="or-pts"></span>
+        <span class="or-msg"></span>
+      </div>
+    </div>
+    <script>document.currentScript.previousElementSibling.previousElementSibling.dataset.keywords="recommend,spicy,savory,sweet,hearty,rich,delicious,flavor,taste,bibimbap,kimchi,tteokbokki,bulgogi,japchae,jjigae,try,should,would";</script>
+
+    <!-- Q19 Open ended -->
+    <div class="q-card s3 open-card" data-section="3">
+      <div class="q-meta"><span class="q-num">17</span><span class="q-type">SPEAKING / WRITING</span><span class="q-pts">15 PTS</span></div>
+      <div class="open-prompt">Teach something!</div>
+      <div class="q-text">Tell a foreign friend <strong>one Korean dining etiquette rule</strong> and explain why it matters.</div>
+      <div class="open-context">💡 Use words like: <em>wait, eldest, chopsticks, pour, respect, rude, polite, before eating</em></div>
+      <textarea class="open-textarea" placeholder="Write at least 2 sentences..." rows="4"></textarea>
+      <div class="open-hint">Keywords: wait · eldest · chopsticks · pour · respect · rude · polite · before eating · tradition</div>
+      <button class="submit-btn">SUBMIT ANSWER</button>
+      <div class="open-result">
+        <span class="or-pts"></span>
+        <span class="or-msg"></span>
+      </div>
+    </div>
+    <script>document.currentScript.previousElementSibling.previousElementSibling.dataset.keywords="wait,eldest,oldest,chopsticks,pour,respect,rude,polite,before eating,tradition,custom,rice,upright,funeral,drink,bowl";</script>
+
+    <!-- ── SECTION 4: SCHOOL LIFE ── -->
+    <div class="sec-banner s4">
+      <div class="sec-num">04</div>
+      <div class="sec-emo">🏆</div>
+      <div class="sec-info">
+        <div class="sec-label">SCHOOL LIFE</div>
+        <div class="sec-desc">Unit 4 recap</div>
+      </div>
+    </div>
+
+
+
+    <!-- Q21 MCQ -->
+    <div class="q-card s4" data-section="4">
+      <div class="q-meta"><span class="q-num">18</span><span class="q-type">MULTIPLE CHOICE</span><span class="q-pts">10 PTS</span></div>
+      <div class="q-text">What happens at Sports Day (체육대회)?</div>
+      <div class="choices" data-pts="10">
+        <button class="choice">Each class performs a play.</button>
+        <button class="choice" data-correct="true">Classes compete against each other in sports events.</button>
+        <button class="choice">Students take final exams.</button>
+        <button class="choice">The whole school watches a movie.</button>
+      </div>
+    </div>
+
+    <!-- Q22 Fill blank -->
+    <div class="q-card s4" data-section="4">
+      <div class="q-meta"><span class="q-num">19</span><span class="q-type">FILL IN THE BLANK</span><span class="q-pts">10 PTS</span></div>
+      <div class="q-text">"He plays in the middle of the field — he is a <span class="blank" data-key="b7"></span>."</div>
+      <div class="choices" data-blank="b7" data-pts="10">
+        <button class="choice">striker</button>
+        <button class="choice" data-correct="true">midfielder</button>
+        <button class="choice">goalkeeper</button>
+        <button class="choice">coach</button>
+      </div>
+    </div>
+
+    <!-- Q23 MCQ -->
+    <div class="q-card s4" data-section="4">
+      <div class="q-meta"><span class="q-num">20</span><span class="q-type">MULTIPLE CHOICE</span><span class="q-pts">10 PTS</span></div>
+      <div class="q-text">"We argued and stopped talking. But after two days, we ___ up and are friends again."</div>
+      <div class="choices" data-pts="10">
+        <button class="choice">fell</button>
+        <button class="choice">gave</button>
+        <button class="choice" data-correct="true">made</button>
+        <button class="choice">mixed</button>
+      </div>
+    </div>
+
+    <!-- Q24 Fill blank -->
+    <div class="q-card s4" data-section="4">
+      <div class="q-meta"><span class="q-num">21</span><span class="q-type">FILL IN THE BLANK</span><span class="q-pts">10 PTS</span></div>
+      <div class="q-text">"I ran 100m in 11.4 seconds — that's my new <span class="blank" data-key="b8"></span>!"</div>
+      <div class="choices" data-blank="b8" data-pts="10">
+        <button class="choice">tryout</button>
+        <button class="choice">tournament</button>
+        <button class="choice" data-correct="true">personal best</button>
+        <button class="choice">MVP</button>
+      </div>
+    </div>
+
+    <!-- Q25 Open ended -->
+    <div class="q-card s4 open-card" data-section="4">
+      <div class="q-meta"><span class="q-num">22</span><span class="q-type">SPEAKING / WRITING</span><span class="q-pts">20 PTS</span></div>
+      <div class="open-prompt">Tell us!</div>
+      <div class="q-text">What sports team or club are you in — or want to join? <strong>Describe it.</strong> What do you do? Why do you like it?</div>
+      <div class="open-context">💡 Use words like: <em>practice, team, position, club, join, because, every week, love</em></div>
+      <textarea class="open-textarea" placeholder="Write at least 2 sentences..." rows="4"></textarea>
+      <div class="open-hint">Keywords: practice · team · position · club · because · every week · love · enjoy · soccer · track · run · play</div>
+      <button class="submit-btn">SUBMIT ANSWER</button>
+      <div class="open-result">
+        <span class="or-pts"></span>
+        <span class="or-msg"></span>
+      </div>
+    </div>
+    <script>document.currentScript.previousElementSibling.previousElementSibling.dataset.keywords="practice,team,position,club,because,every week,love,enjoy,soccer,track,run,play,join,sport,midfielder,striker,drama,art,music,training";</script>
+
+    <!-- Q26 Open ended -->
+    <div class="q-card s4 open-card" data-section="4">
+      <div class="q-meta"><span class="q-num">23</span><span class="q-type">SPEAKING / WRITING</span><span class="q-pts">15 PTS</span></div>
+      <div class="open-prompt">Compare them!</div>
+      <div class="q-text">Name <strong>2 differences</strong> between Korean and American school culture. Explain which you prefer.</div>
+      <div class="open-context">💡 Use words like: <em>uniform, cleaning, lunch, festival, sports, prefer, because, different, Korea, America</em></div>
+      <textarea class="open-textarea" placeholder="Write at least 2 sentences..." rows="4"></textarea>
+      <div class="open-hint">Keywords: uniform · cleaning · lunch · festival · sports · prefer · different · Korea · America · American</div>
+      <button class="submit-btn">SUBMIT ANSWER</button>
+      <div class="open-result">
+        <span class="or-pts"></span>
+        <span class="or-msg"></span>
+      </div>
+    </div>
+    <script>document.currentScript.previousElementSibling.previousElementSibling.dataset.keywords="uniform,cleaning,lunch,festival,sports,prefer,different,korea,america,american,because,whereas,however,but,unlike,janitor,cafeteria,tipping";</script>
+
+    <!-- FINISH BUTTON -->
+    <div style="text-align:center;margin-top:40px">
+      <button id="finish-btn" style="background:linear-gradient(135deg,var(--gold),var(--orange));color:var(--ink);font-family:'Anton',sans-serif;font-size:20px;letter-spacing:.1em;padding:18px 44px;border-radius:12px;border:none;cursor:pointer;box-shadow:0 6px 24px rgba(255,217,61,.5);transition:transform .2s cubic-bezier(.34,1.56,.64,1)">
+        🎉 FINISH &amp; SEE MY SCORE
+      </button>
+      <p style="font-family:'Caveat',cursive;font-size:16px;color:var(--mist);margin-top:10px">Make sure you answered all questions first!</p>
+    </div>
+
+  </div><!-- end quiz-wrap -->
+</div><!-- end screen-quiz -->
+
+<!-- ══════════ RESULTS ══════════ -->
+<div id="screen-results" class="screen">
+  <div class="res-wrap">
+    <span class="res-trophy">🎉</span>
+    <div class="res-congrats">WELL DONE!</div>
+    <div class="res-name" id="res-name">—</div>
+    <div class="res-score-big" id="res-score-big">0</div>
+    <div class="res-score-label" id="res-score-label">out of 310 points</div>
+    <div class="res-message" id="res-message">—</div>
+    <div class="res-breakdown">
+      <h3>📊 Score Breakdown</h3>
+      <div class="res-section"><span class="res-sec-emo">🛍</span><span class="res-sec-name">Shopping</span><span class="res-sec-score" id="bd-1">—</span></div>
+      <div class="res-section"><span class="res-sec-emo">✈</span><span class="res-sec-name">Traveling</span><span class="res-sec-score" id="bd-2">—</span></div>
+      <div class="res-section"><span class="res-sec-emo">🍜</span><span class="res-sec-name">Food</span><span class="res-sec-score" id="bd-3">—</span></div>
+      <div class="res-section"><span class="res-sec-emo">🏆</span><span class="res-sec-name">School Life</span><span class="res-sec-score" id="bd-4">—</span></div>
+    </div>
+    <div class="res-open-answers">
+      <h3>✍️ Your Written Answers</h3>
+      <div id="res-open-list"></div>
+    </div>
+    <button class="btn-celebrate" id="celebrate-btn">🎊 CELEBRATE! 🎊</button>
+  </div>
+</div>
+
+<script>
+/* ═══ CONFETTI ═══ */
+const cc=document.getElementById('confetti-canvas'),cctx=cc.getContext('2d');
+function resizeCC(){cc.width=window.innerWidth;cc.height=window.innerHeight}
+resizeCC();window.addEventListener('resize',resizeCC);
+const COLS=['#FFD93D','#FF5C8A','#4ECDC4','#B084EE','#FF8C42','#6BCB77'];
+let parts=[],canim=null;
+function spawnConf(x,y,n=28){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=2+Math.random()*7;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,rot:Math.random()*360,rv:(Math.random()-.5)*12,sz:5+Math.random()*8,color:COLS[Math.floor(Math.random()*COLS.length)],shape:Math.random()>.5?'r':'c',life:1})}if(!canim)animConf()}
+function animConf(){cctx.clearRect(0,0,cc.width,cc.height);parts=parts.filter(p=>p.life>.01);parts.forEach(p=>{p.vy+=.18;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.rot+=p.rv;p.life-=.016;cctx.save();cctx.globalAlpha=p.life;cctx.translate(p.x,p.y);cctx.rotate(p.rot*Math.PI/180);cctx.fillStyle=p.color;if(p.shape==='r')cctx.fillRect(-p.sz/2,-p.sz/3,p.sz,p.sz*.6);else{cctx.beginPath();cctx.arc(0,0,p.sz/2,0,Math.PI*2);cctx.fill()}cctx.restore()});if(parts.length){canim=requestAnimationFrame(animConf)}else{canim=null;cctx.clearRect(0,0,cc.width,cc.height)}}
+
+/* ═══ STATE ═══ */
+let studentName='';
+let totalScore=0;
+let sectionScores={1:0,2:0,3:0,4:0};
+const sectionMax={1:90,2:60,3:80,4:75}; // MCQ+fill+matching+open per section
+let answeredQ=0;
+const totalQ=23;
+const openAnswers=[]; // {qnum, question, answer, pts, maxPts}
+
+/* ═══ AUDIO ═══ */
+const AudioCtx=window.AudioContext||window.webkitAudioContext;
+let actx;
+function getCtx(){if(!actx)actx=new AudioCtx();return actx}
+function playTone(f,t='sine',d=.18,v=.12){try{const ac=getCtx(),o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type=t;o.frequency.setValueAtTime(f,ac.currentTime);o.frequency.exponentialRampToValueAtTime(f*.93,ac.currentTime+d);g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function playCorrect(){playTone(523,'sine',.1,.15);setTimeout(()=>playTone(659,'sine',.1,.15),90);setTimeout(()=>playTone(784,'sine',.16,.15),180)}
+function playWrong(){playTone(250,'sawtooth',.09,.12);setTimeout(()=>playTone(200,'sawtooth',.12,.12),80)}
+function playClick(){playTone(440,'sine',.05,.08)}
+function playFanfare(){[523,587,659,698,784,880,988].forEach((f,i)=>setTimeout(()=>playTone(f,'triangle',.18,.16),i*80))}
+
+/* ═══ SCORE UI ═══ */
+function addScore(pts,section){
+  totalScore+=pts;
+  sectionScores[section]=(sectionScores[section]||0)+pts;
+  const el=document.getElementById('qh-score');
+  el.textContent=totalScore;
+  const parent=el.parentNode;
+  parent.classList.remove('bump');void parent.offsetWidth;parent.classList.add('bump');
+  updateProgress();
+}
+
+function updateProgress(){
+  const pct=(answeredQ/totalQ)*100;
+  document.getElementById('qh-fill').style.width=pct+'%';
+}
+
+/* ═══ NAME SELECT ═══ */
+document.querySelectorAll('.ns-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    studentName=btn.dataset.name;
+    document.getElementById('qh-name').textContent=studentName;
+    document.getElementById('screen-name').classList.remove('active');
+    document.getElementById('screen-quiz').classList.add('active');
+    initMatching();
+    playClick();
+    window.scrollTo(0,0);
+  });
+});
+
+/* ═══ MCQ + FILL BLANK ═══ */
+document.querySelectorAll('.choices').forEach(group=>{
+  const pts=+group.dataset.pts||10;
+  const blankKey=group.dataset.blank;
+  const section=+(group.closest('.q-card').dataset.section||1);
+  let done=false;
+  group.querySelectorAll('.choice').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(done)return;
+      done=true;
+      answeredQ++;
+      const correct=btn.dataset.correct==='true';
+      // lock all
+      group.querySelectorAll('.choice').forEach(b=>{
+        b.classList.add('locked');
+        b.disabled=true;
+      });
+      if(correct){
+        btn.classList.add('correct');
+        if(blankKey){
+          const bl=document.querySelector(`.blank[data-key="${blankKey}"]`);
+          if(bl){bl.textContent=btn.textContent;bl.classList.add('filled')}
+        }
+        addScore(pts,section);
+        playCorrect();
+        spawnConf(btn.getBoundingClientRect().left+btn.getBoundingClientRect().width/2,
+                  btn.getBoundingClientRect().top+btn.getBoundingClientRect().height/2,18);
+      }else{
+        btn.classList.add('wrong');
+        if(blankKey){
+          const bl=document.querySelector(`.blank[data-key="${blankKey}"]`);
+          if(bl){bl.textContent=btn.textContent;bl.classList.add('filled-wrong')}
+        }
+        playWrong();
+      }
+      // add locked badge
+      const badge=document.createElement('div');
+      badge.className='locked-badge';
+      badge.innerHTML=correct?'🔒 Answer locked — correct!':'🔒 Answer locked';
+      group.parentNode.appendChild(badge);
+    });
+  });
+});
+
+/* ═══ MATCHING ═══ */
+function shuffle(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r}
+const matchColors=['#FFD93D','#FF5C8A','#4ECDC4','#B084EE','#6BCB77','#FF8C42'];
+
+function initMatching(){
+  document.querySelectorAll('.match-wrapper').forEach(wrapper=>{
+    const pairs=JSON.parse(wrapper.dataset.pairs);
+    const pts=+wrapper.dataset.pts||15;
+    const section=+wrapper.dataset.section||1;
+    const ml=wrapper.querySelector('.ml');
+    const mr=wrapper.querySelector('.mr');
+    const svg=wrapper.querySelector('.match-svg');
+    const fb=wrapper.parentNode.querySelector('.match-fb');
+    let selLeft=null,matched=0;
+    let locked=false;
+
+    shuffle(pairs).forEach(p=>{
+      const d=document.createElement('div');d.className='match-item';
+      d.dataset.key=p.k;d.textContent=p.k;ml.appendChild(d);
+    });
+    shuffle(pairs).forEach(p=>{
+      const d=document.createElement('div');d.className='match-item';
+      d.dataset.key=p.k;d.textContent=p.v;mr.appendChild(d);
+    });
+
+    function drawLine(elA,elB,color){
+      const eR=elA.getBoundingClientRect(),kR=elB.getBoundingClientRect(),wR=wrapper.getBoundingClientRect();
+      const x1=eR.right-wR.left,y1=eR.top-wR.top+eR.height/2;
+      const x2=kR.left-wR.left,y2=kR.top-wR.top+kR.height/2;
+      const cx1=x1+(x2-x1)*.4,cx2=x1+(x2-x1)*.6;
+      const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('d',`M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2} ${y2}`);
+      path.classList.add('match-line');path.style.stroke=color;
+      svg.appendChild(path);
+      const len=path.getTotalLength();
+      path.style.strokeDasharray=len;path.style.strokeDashoffset=len;
+      path.getBoundingClientRect();
+      path.style.transition='stroke-dashoffset .5s cubic-bezier(.4,0,.2,1)';
+      path.style.strokeDashoffset=0;
+      [{x:x1,y:y1},{x:x2,y:y2}].forEach(pt=>{
+        const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+        c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('r',5);
+        c.style.fill=color;c.style.opacity=0;svg.appendChild(c);
+        setTimeout(()=>{c.style.transition='opacity .3s';c.style.opacity=1},420);
+      });
+    }
+
+    function handleL(el){
+      if(locked||el.classList.contains('matched'))return;
+      ml.querySelectorAll('.match-item').forEach(x=>x.classList.remove('selected'));
+      el.classList.add('selected');selLeft=el;playClick();
+    }
+    function handleR(el){
+      if(locked||el.classList.contains('matched')||!selLeft)return;
+      if(el.dataset.key===selLeft.dataset.key){
+        const color=matchColors[matched%matchColors.length];
+        drawLine(selLeft,el,color);
+        el.classList.add('matched');selLeft.classList.add('matched');
+        selLeft.classList.remove('selected');
+        const eR=selLeft.getBoundingClientRect(),kR=el.getBoundingClientRect();
+        spawnConf((eR.right+kR.left)/2,(eR.top+kR.top)/2+eR.height/2,14);
+        matched++;
+        if(matched===pairs.length){
+          fb.textContent='✦ Perfect! All matched!';fb.className='match-fb good';
+          locked=true;
+          answeredQ++;
+          addScore(pts,section);
+          playCorrect();
+          // lock remaining items
+          ml.querySelectorAll('.match-item:not(.matched)').forEach(x=>x.classList.add('locked-match'));
+          mr.querySelectorAll('.match-item:not(.matched)').forEach(x=>x.classList.add('locked-match'));
+          const badge=document.createElement('div');badge.className='locked-badge';
+          badge.innerHTML='🔒 Matching locked — complete!';
+          wrapper.parentNode.appendChild(badge);
+        }else{
+          fb.textContent='Nice match! ✦';fb.className='match-fb good';
+        }
+        selLeft=null;
+      }else{
+        el.classList.add('wrong-flash');
+        setTimeout(()=>el.classList.remove('wrong-flash'),600);
+        fb.textContent='Not quite — try again!';fb.className='match-fb bad';
+        playWrong();
+      }
+    }
+    ml.querySelectorAll('.match-item').forEach(el=>el.addEventListener('click',()=>handleL(el)));
+    mr.querySelectorAll('.match-item').forEach(el=>el.addEventListener('click',()=>handleR(el)));
+  });
+}
+
+/* ═══ KEYWORD SCORING ═══ */
+function scoreKeywords(text,keywordsStr,maxPts){
+  const keywords=keywordsStr.split(',').map(k=>k.trim().toLowerCase());
+  const answer=text.toLowerCase();
+  const hits=keywords.filter(k=>answer.includes(k));
+  const ratio=hits.length/keywords.length;
+  // also reward sentence count
+  const sentences=text.split(/[.!?]+/).filter(s=>s.trim().length>4).length;
+  let score=0;
+  if(ratio>=.5&&sentences>=2)score=maxPts;
+  else if(ratio>=.3||sentences>=2)score=Math.round(maxPts*.6);
+  else if(ratio>=.15||sentences>=1)score=Math.round(maxPts*.3);
+  else score=0;
+  return {score,hits,sentences};
+}
+
+/* ═══ OPEN ENDED SUBMIT ═══ */
+let openQNum={5:5,9:9,14:14,15:15,21:21,22:22};
+let openQLabels={
+  5:'Q5: What do you say when the jacket is too big?',
+  9:'Q9: Describe your favourite Korean city.',
+  14:'Q14: Recommend a Korean dish.',
+  15:'Q15: Korean dining etiquette rule.',
+  21:'Q21: Describe your sports team or club.',
+  22:'Q22: 2 differences — Korean vs. American school culture.'
+};
+
+document.querySelectorAll('.open-card').forEach((card,idx)=>{
+  const qNum=[5,9,14,15,21,22][idx];
+  const textarea=card.querySelector('.open-textarea');
+  const submitBtn=card.querySelector('.submit-btn');
+  const resultEl=card.querySelector('.open-result');
+  const ptsParts=card.querySelector('.q-pts').textContent.replace(' PTS','');
+  const maxPts=+ptsParts;
+  const section=+card.dataset.section||1;
+
+  submitBtn.addEventListener('click',()=>{
+    const text=textarea.value.trim();
+    if(text.length<10){
+      resultEl.className='open-result shown miss';
+      resultEl.querySelector('.or-pts').textContent='Write more!';
+      resultEl.querySelector('.or-msg').textContent='Your answer is too short. Try again.';
+      return;
+    }
+    // get keywords from sibling script tag via dataset
+    const keywordsStr=textarea.dataset.keywords||card.dataset.keywords||'';
+    const {score,hits,sentences}=scoreKeywords(text,keywordsStr,maxPts);
+
+    // lock
+    textarea.disabled=true;
+    submitBtn.disabled=true;
+    submitBtn.textContent='✓ SUBMITTED';
+    answeredQ++;
+    addScore(score,section);
+
+    // feedback
+    let cls,msg;
+    if(score===maxPts){cls='full';msg=`Great answer! You used ${hits.length} key words and wrote ${sentences} sentences. Full marks!`}
+    else if(score>0){cls='partial';msg=`Good try! You used some key words (${hits.join(', ')}). Keep practicing full sentences.`}
+    else{cls='miss';msg='Try to use more vocabulary from the unit and write in full sentences.'}
+
+    resultEl.className=`open-result shown ${cls}`;
+    resultEl.querySelector('.or-pts').textContent=`+${score} / ${maxPts} pts`;
+    resultEl.querySelector('.or-msg').textContent=msg;
+
+    // store for results screen
+    openAnswers.push({
+      qnum:qNum,
+      question:openQLabels[qNum],
+      answer:text,
+      pts:score,
+      maxPts:maxPts
+    });
+
+    const badge=document.createElement('div');badge.className='locked-badge';
+    badge.innerHTML='🔒 Answer submitted — cannot be changed';
+    submitBtn.parentNode.appendChild(badge);
+
+    if(score===maxPts){
+      const r=submitBtn.getBoundingClientRect();
+      spawnConf(r.left+r.width/2,r.top,22);
+      playCorrect();
+    }
+  });
+});
+
+/* ═══ FINISH ═══ */
+document.getElementById('finish-btn').addEventListener('click',()=>{
+  // results screen
+  document.getElementById('screen-quiz').classList.remove('active');
+  document.getElementById('screen-results').classList.add('active');
+  window.scrollTo(0,0);
+
+  document.getElementById('res-name').textContent=studentName+" 's Results";
+  document.getElementById('res-score-big').textContent=totalScore;
+  document.getElementById('res-score-label').textContent='out of 310 points';
+
+  // message
+  const pct=totalScore/310;
+  let msg;
+  if(pct>=.9)msg="🌟 Outstanding! You remembered almost everything. You're a Global Camp superstar!";
+  else if(pct>=.75)msg="🎉 Great work! You've been paying attention. A few things to review but overall really solid!";
+  else if(pct>=.55)msg="👍 Good effort! You know the basics. Let's review together and fill in the gaps.";
+  else msg="💪 Keep going! Every mistake is a learning chance. Let's review the units together.";
+  document.getElementById('res-message').textContent=msg;
+
+  // breakdown
+  [1,2,3,4].forEach(s=>{
+    const el=document.getElementById('bd-'+s);
+    const sc=sectionScores[s]||0;
+    const mx=sectionMax[s];
+    const p=sc/mx;
+    el.textContent=`${sc} / ${mx}`;
+    el.className='res-sec-score '+(p>=.9?'perfect':p>=.7?'good':p>=.5?'ok':'low');
+  });
+
+  // open answers
+  const list=document.getElementById('res-open-list');
+  if(openAnswers.length===0){
+    list.innerHTML='<p style="color:var(--mist);font-family:Caveat,cursive;font-size:18px;text-align:center">No written answers submitted.</p>';
+  }else{
+    openAnswers.forEach(a=>{
+      const div=document.createElement('div');div.className='res-open-item';
+      const cls=a.pts===a.maxPts?'pts-full':a.pts>0?'pts-partial':'pts-miss';
+      div.innerHTML=`
+        <div class="res-open-q">${a.question}</div>
+        <div class="res-open-a">${a.answer}</div>
+        <div class="res-open-score ${cls}">Score: ${a.pts} / ${a.maxPts} pts</div>`;
+      list.appendChild(div);
+    });
+  }
+
+  playFanfare();
+  setTimeout(()=>{
+    const w=window.innerWidth,h=window.innerHeight;
+    for(let i=0;i<5;i++)setTimeout(()=>{spawnConf(w*.2,h*.3,30);spawnConf(w*.5,h*.2,40);spawnConf(w*.8,h*.3,30)},i*250);
+  },400);
+});
+
+/* ═══ CELEBRATE ═══ */
+document.getElementById('celebrate-btn').addEventListener('click',()=>{
+  playFanfare();
+  const w=window.innerWidth,h=window.innerHeight;
+  for(let i=0;i<8;i++)setTimeout(()=>{spawnConf(Math.random()*w,Math.random()*h*.5,35)},i*200);
+});
+</script>
+</body>
+</html>
